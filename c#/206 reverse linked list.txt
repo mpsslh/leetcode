@@ -1,0 +1,75 @@
+// Reverse a singly linked list using 3 pointers: prev, cur, next
+
+// Initial state:
+// prev: null
+// cur : [1] → [2] → [3] → [4] → [5]
+// next: cur.next
+
+// Iteration 1:
+// [1] → null
+// prev: [1]
+// cur : [2] → [3] → [4] → [5]
+// next: [3]
+
+// Iteration 2:
+// [2] → [1] → null
+// prev: [2] → [1]
+// cur : [3] → [4] → [5]
+// next: [4]
+
+// Iteration 3:
+// [3] → [2] → [1]
+// prev: [3] → [2] → [1]
+// cur : [4] → [5]
+// next: [5]
+
+// Iteration 4:
+// [4] → [3] → [2] → [1]
+// prev: [4] → [3] → [2] → [1]
+// cur : [5]
+// next: null
+
+// Iteration 5:
+// [5] → [4] → [3] → [2] → [1]
+// prev: [5] → [4] → [3] → [2] → [1]
+// cur : null
+
+// Final return: return prev (new head of reversed list)
+
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     public int val;
+ *     public ListNode next;
+ *     public ListNode(int val=0, ListNode next=null) {
+ *         this.val = val;
+ *         this.next = next;
+ *     }
+ * }
+ */
+public class Solution {
+    public ListNode ReverseList(ListNode head) {
+        if(head is null){
+            return head;
+        }
+        //3 buckets, prev cur next
+        //cur will point to prev
+
+        //1 -> 2 -> 3
+        //3 -> 2 -> 1
+        ListNode prev = null;
+        ListNode cur = head;
+        ListNode next;
+        while(cur is not null){
+            //1 2 3
+            //null <- 1 
+            next = cur.next;
+            cur.next = prev;
+            prev = cur;
+            cur = next;
+        }
+
+        return prev; //return last node that is not null
+    }
+}
+

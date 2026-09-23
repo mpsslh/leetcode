@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Orders>
+  <Order id="B-001">
+    <Customer>Test Guy</Customer>
+    <Product>Widget</Product>
+    <Qty>zero</Qty>
+    <Price>10.00</Price>
+    <Total>10.00</Total>
+    <OrderDate>15/01/2026</OrderDate>
+    <Band>MASSIVE</Band>
+  </Order>
+  <Order>
+    <Product>Gadget</Product>
+  </Order>
+</Orders>

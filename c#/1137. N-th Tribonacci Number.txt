@@ -1,0 +1,16 @@
+public class Solution {
+    private Dictionary<int, int> memo = new Dictionary<int, int>();
+
+    public int Tribonacci(int n) {
+        if (n == 0) return 0;
+        if (n == 1 || n == 2) return 1;
+
+        if (memo.ContainsKey(n)) {
+            return memo[n];
+        }
+
+        int result = Tribonacci(n - 1) + Tribonacci(n - 2) + Tribonacci(n - 3);
+        memo[n] = result; // Cache the result
+        return result;
+    }
+}

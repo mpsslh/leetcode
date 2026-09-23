@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="Orders">
+    <xs:complexType>
+      <xs:sequence>
+        <!-- maxOccurs="unbounded" = repeat as many times as you like -->
+        <xs:element name="Order" maxOccurs="unbounded">
+          <xs:complexType>
+            <!-- xs:sequence = these children must appear IN THIS ORDER -->
+            <xs:sequence>
+              <xs:element name="Customer" type="xs:string"/>
+              <xs:element name="Product"  type="xs:string"/>
+              <xs:element name="Qty"      type="xs:positiveInteger"/>
+              <xs:element name="Price"    type="xs:decimal"/>
+              <xs:element name="Total"    type="xs:decimal"/>
+              <xs:element name="OrderDate" type="xs:date"/>
+              <!-- minOccurs="0" = optional element -->
+              <xs:element name="Band" type="BandType" minOccurs="0"/>
+            </xs:sequence>
+            <xs:attribute name="id" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- a simpleType with an enumeration: only these 3 values are legal -->
+  <xs:simpleType name="BandType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="LOW"/>
+      <xs:enumeration value="MID"/>
+      <xs:enumeration value="HIGH"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>

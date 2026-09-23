@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Orders>
+  <Order id="A-001">
+    <Customer>Bob Tan</Customer>
+    <Product>Widget</Product>
+    <Qty>5</Qty>
+    <Price>10.50</Price>
+    <Total>52.50</Total>
+    <OrderDate>2026-01-15</OrderDate>
+    <Band>LOW</Band>
+  </Order>
+  <Order id="A-002">
+    <Customer>Alice Wong</Customer>
+    <Product>Gadget</Product>
+    <Qty>12</Qty>
+    <Price>7.25</Price>
+    <Total>87.00</Total>
+    <OrderDate>2026-01-16</OrderDate>
+    <Band>LOW</Band>
+  </Order>
+  <Order id="A-006">
+    <Customer>Dina Ong</Customer>
+    <Product>Gadget</Product>
+    <Qty>40</Qty>
+    <Price>7.25</Price>
+    <Total>290.00</Total>
+    <OrderDate>2026-01-20</OrderDate>
+    <Band>HIGH</Band>
+  </Order>
+</Orders>
